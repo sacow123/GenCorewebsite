@@ -84,7 +84,7 @@
   steps.ko.forEach(step => {
     step[0] = step[0].replace(/([.]) +(?=[가-힣※(])/g, '$1\n');
   });
-  const container = document.querySelector('[data-interface-case="1"] + .internal-images');
+  const container = document.querySelector('[data-cat2-level="1"] > .internal-images');
   if (!container) return;
   const walkthrough = document.createElement('details');
   walkthrough.className = 'cat2-walkthrough';
@@ -176,9 +176,13 @@
   };
   function render() {
     const lang = document.documentElement.lang;
+    const overviewCaption = document.querySelector('[data-cat2-one-overview-caption]');
+    if (overviewCaption) overviewCaption.textContent = {ko:'<한눈에 보기>',en:'<At a glance>',ja:'<ひと目で確認>',es:'<De un vistazo>'}[lang] || '<At a glance>';
     toolCaption.textContent = toolNotes[lang] || toolNotes.ko;
     toolImage.alt = {ko:'CAT2 Flat 공구 가공 목록',en:'CAT2 Flat tool machining list',ja:'CAT2 Flat工具の加工一覧',es:'Lista de mecanizado con herramientas Flat para CAT2'}[lang] || 'CAT2 Flat tools';
-    walkthroughSummary.textContent = {ko:'자세히 확인하기(클릭)',en:'View details (click)',ja:'詳しく確認する（クリック）',es:'Ver detalles (clic)'}[lang] || 'View details (click)';
+    const detailsLabel = {ko:'자세히 확인하기(클릭)',en:'View details (click)',ja:'詳しく確認する（クリック）',es:'Ver detalles (clic)'}[lang] || 'View details (click)';
+    walkthroughSummary.textContent = detailsLabel;
+    document.querySelectorAll('[data-cat2-walkthrough-label]').forEach(summary => { summary.textContent = detailsLabel; });
     video.title = {ko:'CAT2 카테고리 설정 영상',en:'CAT2 category setup video',ja:'CAT2カテゴリー設定動画',es:'Vídeo de configuración de la categoría CAT2'}[lang] || 'CAT2 video';
     const localized = steps[lang] || steps.ko;
     const labels = {ko:'CAT2 설정 단계', en:'CAT2 setup step', ja:'CAT2設定手順', es:'Paso de configuración CAT2'};

@@ -154,7 +154,7 @@ const TRANSLATIONS = {
     "mf-auto-2020": "MillFix 하이퍼덴트 설정방법",
     "mf-auto-2021": "기본 설정 영상",
     "mf-auto-2022": "디스크에서 인터페이스를 이용해 커스텀 어버트먼트 계산하기/ 하이퍼덴트",
-    "mf-auto-2023": "인레이, 온레이 계산하기/ 하이퍼덴트",
+    "mf-auto-2023": "인레이, 온레이 계산하기- 디스크/ 하이퍼덴트",
     "mf-auto-2024": "오버스트럭처 계산하기/ 하이퍼덴트",
     "mf-auto-2025": "비니어 계산하기/ 하이퍼덴트",
     "mf-auto-2026": "덴처 베이스, 치아 계산하기 / 하이퍼덴트",
@@ -1229,7 +1229,7 @@ const TRANSLATIONS = {
     "mf-auto-2020": "MillFix hyperDENT Setup Guide",
     "mf-auto-2021": "Basic Setup Video",
     "mf-auto-2022": "Calculating Custom Abutment with Interface from Blank / hyperDENT",
-    "mf-auto-2023": "Calculating Inlay, Onlay / hyperDENT",
+    "mf-auto-2023": "Calculating Inlay, Onlay - Disk / hyperDENT",
     "mf-auto-2024": "Calculating Overstructure / hyperDENT",
     "mf-auto-2025": "Calculating Veneer / hyperDENT",
     "mf-auto-2026": "Calculating Denture Base, Teeth / hyperDENT",
@@ -4994,7 +4994,7 @@ Object.assign(TRANSLATIONS.ja, {
   "mf-auto-2020": "MillFix hyperDENT設定ガイド",
   "mf-auto-2021": "基本設定動画",
   "mf-auto-2022": "ブランクのインターフェースを使用したカスタムアバットメント計算 / hyperDENT",
-  "mf-auto-2023": "インレー・オンレー計算 / hyperDENT",
+  "mf-auto-2023": "インレー・オンレー計算 - ディスク / hyperDENT",
   "mf-auto-2024": "オーバーストラクチャー計算 / hyperDENT",
   "mf-auto-2025": "ベニア計算 / hyperDENT",
   "mf-auto-2026": "デンチャーベース・歯牙計算 / hyperDENT",
@@ -6239,7 +6239,8 @@ Object.assign(TRANSLATIONS.en, {"safety-no-unauthorized-operation":"Do Not Devia
 Object.assign(TRANSLATIONS.ja, {"safety-no-unauthorized-operation":"独自の判断による操作禁止","safety-no-unauthorized-operation-desc":"マニュアルおよび研修内容と異なる方法で機器を操作すると、予期しない問題が発生する可能性があります。これにより生じた問題の責任は使用者にあります。"});
 
 Object.assign(TRANSLATIONS.es, {"safety-no-unauthorized-operation":"No operar de forma distinta a lo indicado en el manual o la formación","safety-no-unauthorized-operation-desc":"Operar el equipo de forma distinta a lo indicado en el manual y en la formación puede causar problemas imprevistos. El usuario es responsable de los problemas que se deriven de ello."});
-
+
+
 
 /* ImplantInterface library */
 Object.assign(TRANSLATIONS.ko, {"nav-mai-hd-settings-implantinterface": "ImplantInterface(인터페이스 라이브러리)", "implantinterface-subtitle": "인터페이스 라이브러리", "implantinterface-empty-title": "라이브러리 준비 중", "implantinterface-empty-description": "인터페이스 라이브러리 자료가 추가될 예정입니다."});

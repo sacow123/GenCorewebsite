@@ -1,10 +1,13 @@
-// Usage cards open in the normal page area, preserving their existing content.
+// Usage and tutorial cards open in the normal page area, preserving their content.
 (() => {
-  const listId = 'sec-mf-hd-features';
-  const list = document.getElementById(listId);
+  let listId = 'sec-mf-hd-features';
+  let list = document.getElementById(listId);
+  const lists = ['sec-mf-hd-features', 'sec-mai-hd-tutorials'].map(id => document.getElementById(id)).filter(Boolean);
   const main = document.querySelector('.main-content');
   if (!list || !main) return;
-  const keys = new Set([...list.querySelectorAll('[data-feature-key]')].map(card => card.dataset.featureKey));
+  const listByKey = new Map();
+  lists.forEach(section => section.querySelectorAll('[data-feature-key]').forEach(card => listByKey.set(card.dataset.featureKey, section)));
+  const keys = new Set(listByKey.keys());
   const page = document.createElement('section');
   page.id = 'hyperdent-feature-article';
   page.className = 'content-section template-detail-page';
@@ -20,6 +23,8 @@
     back.textContent = '← ' + (labels[typeof currentLang === 'undefined' ? 'ko' : currentLang] || labels.en);
   }
   function show(key, push) {
+    list = listByKey.get(key) || document.getElementById('sec-mf-hd-features');
+    listId = list.id;
     const hash = '#feature-' + key;
     if (push && location.hash !== hash) {
       origin = document.activeElement;
@@ -168,7 +173,7 @@
       body.replaceChildren();
     }
   }
-  list.querySelectorAll('.feature-card').forEach(card => {
+  lists.flatMap(section => [...section.querySelectorAll('.feature-card')]).forEach(card => {
     card.setAttribute('role', 'link');
     card.tabIndex = 0;
     if (card.tagName !== 'BUTTON' && !card.hasAttribute('data-guide-modal')) {

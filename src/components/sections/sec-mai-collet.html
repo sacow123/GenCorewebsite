@@ -7,6 +7,16 @@
   <div id="mai-collet-content"></div>
   <script>
     (() => {
+      function updateColletConditionCaption() {
+        const captions = {ko:'<콜렛이 정상일 때>\n툴이 자연스럽게 빠져야 정상입니다.',en:'<When the collet is in normal condition>\nThe tool should slide out smoothly.',ja:'<コレットが正常な場合>\n工具がスムーズに抜けるのが正常です。',es:'<Cuando la pinza está en buen estado>\nLa herramienta debe salir suavemente.'};
+        const captionNodes = document.querySelectorAll('#mai-collet-condition-video figcaption, #mf-collet-condition-video figcaption');
+        const lang = typeof currentLang === 'undefined' ? document.documentElement.lang : currentLang;
+        captionNodes.forEach(caption => {
+          caption.textContent = captions[lang] || captions.en;
+          caption.parentElement.querySelector('img').alt = caption.textContent.replace('\n', ' ');
+        });
+      }
+      window.addEventListener('gencore-language-changed', updateColletConditionCaption);
       function copyMillFixCollet() {
       const source = document.getElementById('sec-mf-collet');
       const target = document.getElementById('mai-collet-content');
@@ -31,6 +41,23 @@
         target.append(copy);
         node = node.nextElementSibling;
       }
+      const routine = target.querySelector('#mai-collet-anchor-routine');
+      const divider = routine?.previousElementSibling;
+      if (divider?.tagName === 'HR') {
+        const figure = document.createElement('figure');
+        figure.id = 'mai-collet-condition-video';
+        figure.style.cssText = 'margin:24px auto;max-width:720px;width:100%;';
+        figure.innerHTML = '<img src="assets/images/mai-collet/check-collet-condition.gif" alt="" width="640" height="360" style="display:block;width:100%;height:auto;border-radius:12px;"><figcaption style="margin-top:14px;text-align:center;font-weight:700;font-size:16px;line-height:1.8;white-space:pre-line;"></figcaption>';
+        divider.before(figure);
+        const millFixDivider = source.querySelector('#anchor-routine')?.previousElementSibling;
+        if (millFixDivider?.tagName === 'HR' && !source.querySelector('#mf-collet-condition-video')) {
+          const millFixFigure = figure.cloneNode(true);
+          millFixFigure.id = 'mf-collet-condition-video';
+          millFixDivider.before(millFixFigure);
+        }
+        updateColletConditionCaption();
+      }
+
       }
 
       document.addEventListener('DOMContentLoaded', copyMillFixCollet);

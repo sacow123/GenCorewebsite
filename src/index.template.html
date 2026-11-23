@@ -962,11 +962,11 @@
         ]
       },
       'inlay-onlay': {
-        title: '인레이, 온레이 계산하기/ 하이퍼덴트',
+        title: '<span data-i18n="mf-auto-2023">인레이, 온레이 계산하기- 디스크/ 하이퍼덴트</span>',
         steps: [
           {
-            heading: '<span style="color:#a855f7; font-size:18px;">인레이, 온레이</span> 계산하기/ <span style="color:#f97316;">하이퍼덴트</span>',
-            youtubes: ["https://www.youtube.com/watch?v=l5DUbtoPz8s"],
+            heading: '<span data-i18n="mf-auto-2023">인레이, 온레이 계산하기- 디스크/ 하이퍼덴트</span>',
+            youtubes: ["https://www.youtube.com/watch?v=K6uk55O9_hI"],
             items: []
           }
         ]
@@ -1872,7 +1872,7 @@
 
     let lastSectionId = 'sec-mf-hd-features'; // 기본값
 
-    function openFeatureModal(key, originSectionId) {
+    function openFeatureModal(key, originSectionId, pushHistory = true) {
       const data = FEATURE_DATA[key];
       if (!data) return;
       if (originSectionId) lastSectionId = originSectionId;
@@ -1885,6 +1885,10 @@
         }, { once: true });
       } else {
         mBody.innerHTML = buildFeatureHTML(data);
+      }
+      if (window.FeatureArticleNavigation?.isFeature(key)) {
+        window.FeatureArticleNavigation.showFeature(key, mTitle, mBody, pushHistory);
+        return;
       }
       modal.style.display = 'flex';
       mBody.scrollTop = 0;
@@ -1931,7 +1935,7 @@
       if (hash.startsWith('#feature-')) {
         const key = hash.replace('#feature-', '');
         if (FEATURE_DATA[key]) {
-          openFeatureModal(key);
+          openFeatureModal(key, undefined, false);
         }
       }
     }

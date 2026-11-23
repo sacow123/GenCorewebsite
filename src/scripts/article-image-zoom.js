@@ -62,6 +62,12 @@
       if (!target.closest || target.closest('#article-image-zoom,#screw-guide-image-zoom,#mai-template-image-viewer,.cat2-lightbox,.hyperdent-image-lightbox,.mai-ui2-image-lightbox,#faq-image-lightbox')) return;
       const photo = target.closest('img') || target.closest('.image-button,.cat2-image-open,[data-image-zoom],.mai-ui2-import figure.image a')?.querySelector('img');
       if (!photo || !photo.src) return;
+      // Buttons and navigation controls keep their own action when their icon is clicked.
+      // Only explicit photo-viewer controls opt into the shared image zoom.
+      const control = photo.closest('button,[role="button"],[role="checkbox"],[role="radio"],[role="tab"],[role="link"]');
+      const imageControl = photo.closest('.image-button,.cat2-image-open,[data-image-zoom]');
+      if (control && control !== photo && !imageControl) return;
+      if (photo.closest('.dbconfig-prosthesis-type,.dbconfig-filter-button')) return;
       if (/\/(?:brand|icons)\//i.test(photo.src) || photo.alt === 'icon') return;
       const zoomCursor = doc.defaultView.getComputedStyle(photo).cursor === 'zoom-in';
       const embeddedArticle = doc !== document && photo.closest('main,article');

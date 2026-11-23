@@ -1506,7 +1506,7 @@ Zimmer Tapered Screw-Vent® 5,7  R9020-16R R9020-16R_R series_5.7_D16_Ti"><td>5,
               <div style="width:32px; height:32px; flex-shrink:0; border-radius:4px; overflow:hidden; display:flex; align-items:center; justify-content:center; background:#f3f4f6;">
                 <img loading="lazy" src="assets/images/sec-mf-Tutorials/inlay_icon.webp" style="max-width:100%; max-height:100%; object-fit:contain;" alt="icon" />
               </div>
-              <p style="margin:0; color:var(--text-color,#1f2937); font-size:16px; font-weight:700; line-height:1.5; word-break:keep-all;"><span style="color:#a855f7; font-size:18px;"><span data-i18n="mf-auto-728">인레이, 온레이</span><span data-i18n="mf-auto-723"> 계산하기/ </span><span style="color:#f97316;"><span data-i18n="mf-auto-724">하이퍼덴트</span></p>
+              <p style="margin:0; color:var(--text-color,#1f2937); font-size:16px; font-weight:700; line-height:1.5; word-break:keep-all;"><span data-i18n="mf-auto-2023">인레이, 온레이 계산하기- 디스크/ 하이퍼덴트</span></p>
             </div>
 
             <!-- Tutorial 5 -->
@@ -1706,7 +1706,17 @@ Zimmer Tapered Screw-Vent® 5,7  R9020-16R R9020-16R_R series_5.7_D16_Ti"><td>5,
         <div id="mai-collet-content"></div>
         <script>
           (() => {
-            function copyMillFixCollet() {
+            function updateColletConditionCaption() {
+        const captions = {ko:'<콜렛이 정상일 때>\n툴이 자연스럽게 빠져야 정상입니다.',en:'<When the collet is in normal condition>\nThe tool should slide out smoothly.',ja:'<コレットが正常な場合>\n工具がスムーズに抜けるのが正常です。',es:'<Cuando la pinza está en buen estado>\nLa herramienta debe salir suavemente.'};
+        const captionNodes = document.querySelectorAll('#mai-collet-condition-video figcaption, #mf-collet-condition-video figcaption');
+        const lang = typeof currentLang === 'undefined' ? document.documentElement.lang : currentLang;
+        captionNodes.forEach(caption => {
+          caption.textContent = captions[lang] || captions.en;
+          caption.parentElement.querySelector('img').alt = caption.textContent.replace('\n', ' ');
+        });
+      }
+      window.addEventListener('gencore-language-changed', updateColletConditionCaption);
+      function copyMillFixCollet() {
             const source = document.getElementById('sec-mf-collet');
             const target = document.getElementById('mai-collet-content');
             if (!source || !target || target.childElementCount) return;
@@ -1730,6 +1740,23 @@ Zimmer Tapered Screw-Vent® 5,7  R9020-16R R9020-16R_R series_5.7_D16_Ti"><td>5,
               target.append(copy);
               node = node.nextElementSibling;
             }
+      const routine = target.querySelector('#mai-collet-anchor-routine');
+      const divider = routine?.previousElementSibling;
+      if (divider?.tagName === 'HR') {
+        const figure = document.createElement('figure');
+        figure.id = 'mai-collet-condition-video';
+        figure.style.cssText = 'margin:24px auto;max-width:720px;width:100%;';
+        figure.innerHTML = '<img src="assets/images/mai-collet/check-collet-condition.gif" alt="" width="640" height="360" style="display:block;width:100%;height:auto;border-radius:12px;"><figcaption style="margin-top:14px;text-align:center;font-weight:700;font-size:16px;line-height:1.8;white-space:pre-line;"></figcaption>';
+        divider.before(figure);
+        const millFixDivider = source.querySelector('#anchor-routine')?.previousElementSibling;
+        if (millFixDivider?.tagName === 'HR' && !source.querySelector('#mf-collet-condition-video')) {
+          const millFixFigure = figure.cloneNode(true);
+          millFixFigure.id = 'mf-collet-condition-video';
+          millFixDivider.before(millFixFigure);
+        }
+        updateColletConditionCaption();
+      }
+
             }
 
             document.addEventListener('DOMContentLoaded', copyMillFixCollet);
@@ -6519,11 +6546,11 @@ Zimmer Tapered Screw-Vent® 5,7  R9020-16R R9020-16R_R series_5.7_D16_Ti"><td>5,
         ]
       },
       'inlay-onlay': {
-        title: '<span data-i18n="mf-auto-2023">Calculating Inlay, Onlay / hyperDENT</span>',
+        title: '<span data-i18n="mf-auto-2023">인레이, 온레이 계산하기- 디스크/ 하이퍼덴트</span>',
         steps: [
           {
-            heading: '</span><span style="color:#a855f7; font-size:18px;"><span data-i18n="mf-auto-728">인레이, 온레이</span><span data-i18n="mf-auto-723"> 계산하기/ </span><span style="color:#f97316;"><span data-i18n="mf-auto-724">하이퍼덴트</span>',
-            youtubes: ["https://www.youtube.com/watch?v=l5DUbtoPz8s"],
+            heading: '<span data-i18n="mf-auto-2023">인레이, 온레이 계산하기- 디스크/ 하이퍼덴트</span>',
+            youtubes: ["https://www.youtube.com/watch?v=K6uk55O9_hI"],
             items: []
           }
         ]
