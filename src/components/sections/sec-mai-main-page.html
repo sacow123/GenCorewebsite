@@ -4,7 +4,11 @@
 @keyframes mai-main-region-pulse { 0% { box-shadow:0 0 0 0 rgba(255,204,0,.7); } 70% { box-shadow:0 0 0 15px rgba(255,204,0,0); } 100% { box-shadow:0 0 0 0 rgba(255,204,0,0); } }
 
 #sec-mai-main-page .mai-simple-close-hotspot { background:transparent;cursor:pointer;z-index:2;pointer-events:auto; }
-#sec-mai-main-page .mai-simple-stage:has(.mai-simple-close-hotspot:hover) .mai-main-region-border { animation-play-state:paused; }
+#sec-mai-main-page .mai-simple-stage:has(.mai-simple-close-hotspot:hover, .mai-simple-close-hotspot:focus-visible, .mai-simple-callout-anchor.is-open) .mai-main-region-border { animation-play-state:paused; }
+#sec-mai-main-page .mai-simple-stage:has(.mai-simple-close-hotspot:hover) .mai-simple-close-hotspot:not(:hover),
+#sec-mai-main-page .mai-simple-stage:not(:has(.mai-simple-close-hotspot:hover)):has(.mai-simple-close-hotspot:focus-visible) .mai-simple-close-hotspot:not(:focus-visible),
+#sec-mai-main-page .mai-simple-stage:not(:has(.mai-simple-close-hotspot:hover, .mai-simple-close-hotspot:focus-visible)):has(.mai-simple-callout-anchor.is-open) .mai-simple-close-hotspot:not(:has(+ .mai-simple-callout-anchor.is-open)) { opacity:0; }
+#sec-mai-main-page .mai-simple-stage:has(.mai-simple-close-hotspot:hover) .mai-simple-close-hotspot:not(:hover) + .mai-simple-callout-anchor .mf-callout { opacity:0;visibility:hidden; }
 #sec-mai-main-page .mai-simple-close-hotspot:hover { animation:none;background:rgba(255,204,0,.10);box-shadow:0 0 0 2px rgba(255,204,0,.18); }
 #sec-mai-main-page .mai-simple-callout-anchor { position:absolute;width:0;height:0;z-index:3;pointer-events:none; }
 #sec-mai-main-page .mai-simple-close-callout { position:absolute;left:0;bottom:15px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 40px);min-width:170px;padding:12px 16px;background:rgba(20,15,35,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;border:5px solid #ffcc00;border-radius:8px;box-shadow:0 10px 28px rgba(0,0,0,.32);text-align:center;opacity:0;visibility:hidden;transition:opacity .15s; }
@@ -34,8 +38,6 @@
 #sec-mai-main-page .mai-simple-right-anchor .mai-simple-close-callout::before,
 #sec-mai-main-page .mai-simple-right-anchor .mai-simple-close-callout::after { left:100%;top:var(--mai-arrow-y,50%); }
 
-#mai-main-coordinates .mai-simple-stage:has([data-simple-hotspot="nc-status"]:hover, [data-simple-hotspot="nc-status"]:focus-visible, [data-simple-callout="nc-status"].is-open) .mai-simple-close-hotspot:not([data-simple-hotspot="nc-status"]) { opacity:.15; }
-#mai-main-coordinates .mai-simple-stage:has([data-simple-hotspot="nc-status"]:hover, [data-simple-hotspot="nc-status"]:focus-visible, [data-simple-callout="nc-status"].is-open) .mai-simple-callout-anchor:not([data-simple-callout="nc-status"]) .mf-callout { opacity:0;visibility:hidden; }
 
 body:has([data-simple-hotspot="nc-status"]:hover, [data-simple-hotspot="nc-status"]:focus-visible, [data-simple-callout="nc-status"].is-open) #gencore-image-measure-tool { display:none; }
 </style>
