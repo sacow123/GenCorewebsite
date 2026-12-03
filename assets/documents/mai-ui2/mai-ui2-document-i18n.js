@@ -234,6 +234,8 @@
     [')을 클릭하여 페이지로 진입합니다.', ') to open the page.', '）をクリックしてページを開きます。'],
     ['hyperDENT의 Fixture 폴더가 네트워크 공유로 연결되어 있는 경우, 네트워크 연결 상태를 확인합니다. (', 'If the hyperDENT Fixture folder is connected through a network share, check the network connection status. (', 'hyperDENTのFixtureフォルダがネットワーク共有で接続されている場合は、ネットワーク接続状態を確認します。（'],
     ['네트워크 공유는', 'For network sharing,', 'ネットワーク共有については、'],
+    ['네트워크 공유 설정', 'Network Sharing Settings', 'ネットワーク共有設定'],
+    ['을 참고', 'refer to', 'を参照'],
     ['페이지를 참고', 'refer to the page', 'ページを参照'],
     ['하십시오.', 'for details.', 'してください。'],
     ['가공할 Ti. 프리밀 블럭의 길이를 측정합니다.', 'Measure the length of the Ti. premill block to machine.', '加工するTi.プリミルブロックの長さを測定します。'],

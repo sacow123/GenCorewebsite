@@ -257,5 +257,5 @@
   }
 
   window.GenCoreHybridTemplateCard = { render };
-  window.GenCoreMaterialTemplateCard = { render, styles: styleMarkup };
+  window.GenCoreMaterialTemplateCard = { render, styles: styleMarkup, boundaryImage: boundaryImageMarkup };
 })();

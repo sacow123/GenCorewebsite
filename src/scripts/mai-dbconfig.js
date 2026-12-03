@@ -244,13 +244,10 @@
       return '<p class="hybrid-tool-group">' + (optional ? c.optional : c.basic) + '<small>' + escape(hint) + '</small></p><div class="hybrid-tool-grid ' + (optional ? 'conditional' : 'basic') + '">' + tools.map(t => '<div class="hybrid-tool' + (optional ? ' is-conditional' : '') + '">' + (t.id && t.name && t.imageAvailable !== false ? '<button type="button" data-mai-image class="mai-template-tool-photo" aria-label="' + escape(imageCopy[lang].open + ': ' + t.id + ' ' + t.name) + '"><img loading="lazy" src="assets/images/sec-mai-tools/tool-list/t' + (t.imageId || t.id).slice(1).padStart(2, '0') + '.webp" alt="' + escape(t.id + ' ' + t.name) + '"></button>' : '') + '<strong>' + escape(t.id) + '</strong><em>' + escape(t.name) + '</em>' + t.comments.map(comment => '<small>' + escape(comment[lang]) + '</small>').join('') + '</div>').join('') + '</div>';
     }
     const illustrations = (process = '') => {
+      // General settings always has its boundary guide, independently of source DB image metadata.
+      if (process === 'General settings') return window.GenCoreMaterialTemplateCard.boundaryImage(lang);
       const images = (record.images || []).filter(img => (img.process || '') === process);
       if (!images.length) return '';
-      if (process === 'General settings') {
-        const labels = boundaryImageCopy[lang];
-        const src = 'assets/images/sec-mf-Dbconfig/' + (lang === 'ko' ? 'Boundaryoffsetangle_ko.webp' : 'Boundaryoffsetangle.webp');
-        return '<details class="hybrid-boundary-image"><summary><span class="hybrid-boundary-image__open">' + labels.open + '</span><span class="hybrid-boundary-image__close">' + labels.close + '</span></summary><img src="' + src + '" alt="' + escape(labels.offset + ' / ' + labels.angle) + '" loading="lazy"></details>';
-      }
       const photos = '<div class="mai-template-illustrations">' + images.map(img => '<button type="button" data-mai-image aria-label="' + escape(imageCopy[lang].open + ': ' + img.alt[lang]) + '"><img loading="lazy" src="' + escape(img.src) + '" alt="' + escape(img.alt[lang]) + '"></button>').join('') + '</div>';
       return photos;
     };
