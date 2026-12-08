@@ -47,3 +47,9 @@
 - 사용자 지시에 따라 MillFix의 Woodrruff 공구를 사용하는 공정은 모든 재료·템플릿에서 제외합니다. 원본 DB에 있어도 홈페이지의 공정, Implant Interfaces wall, UDA, 공구 목록에 반영하지 않습니다.
 - 기존 표시 항목도 제거하며, 향후 DB 비교·재생성 시에도 이 예외를 유지합니다.
 - 공구 번호 T24만으로 제외하지 말고 Woodrruff 공구명을 기준으로 판별합니다. M AI에는 이 제외 규칙을 적용하지 않습니다.
+
+## Output Organization
+
+- 결과물은 날짜별 폴더 대신 작업명·품목명 기준으로 C:\Users\USER\Documents\Codex\Output 아래에 정리합니다.
+- 같은 작업의 관련 파일은 한 폴더에 모읍니다. 날짜는 버전 구분이 필요한 경우에만 보조적으로 사용합니다.
+- 앞으로 환봉 STL 산출물은 C:\Users\USER\Documents\Codex\Output\환봉 폴더를 사용합니다. 기존 outputs/환봉/ 파일은 별도 이동 요청 전까지 유지합니다.

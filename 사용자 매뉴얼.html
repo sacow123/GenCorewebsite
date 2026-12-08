@@ -35,6 +35,17 @@
         <div id="search-results-grid" style="display:grid; grid-template-columns: 1fr; gap:12px; margin-top:8px;"></div>
       </section>
 
+<section id="sec-hyperdent-stl" class="content-section">
+<p class="subtitle">hyperDENT / <span data-i18n="hd-resources">자료실</span> / STL</p>
+<h2 data-i18n="hd-stl-title">STL 자료실</h2>
+<p class="subtitle" data-i18n="hd-stl-print-notice">필요시 해당 STL을 3D 프린터로 출력하시기 바랍니다.</p>
+<div class="hd-stl-list">
+<article class="content-card hd-stl-card"><div><h3 data-i18n="hd-stl-jig">덴처 정렬 지그 - 모놀리식 덴처</h3><p class="subtitle">STL · 44.7 KB</p></div><a class="hd-stl-download" href="assets/downloads/hyperdent/stl/denture-alignment-jig.stl" download="denture-alignment-jig.stl" data-i18n="hd-stl-download">STL 다운로드</a></article>
+<article class="content-card hd-stl-card"><div><h3 data-i18n="hd-stl-ring">링 D98.4 - 8mm 디스크</h3><p class="subtitle">STL · 576.1 KB</p></div><a class="hd-stl-download" href="assets/downloads/hyperdent/stl/ring_OD98.4_ID94.4_H1mm.stl" download="ring_OD98.4_ID94.4_H1mm.stl" data-i18n="hd-stl-download">STL 다운로드</a></article>
+<article class="content-card hd-stl-card"><div><h3 data-i18n="hd-stl-half-ring">하프 링 D98.4 - 8mm 디스크</h3><p class="subtitle">STL · 288.3 KB</p></div><a class="hd-stl-download" href="assets/downloads/hyperdent/stl/half_ring_OD98.4_ID94.4_H1mm.stl" download="half_ring_OD98.4_ID94.4_H1mm.stl" data-i18n="hd-stl-download">STL 다운로드</a></article>
+</div>
+</section>
+
 <section id="sec-hyperdent-basic" class="content-section">
         <h2 data-i18n="hyperdent-basic-title">hyperDENT 기본 조작</h2>
         <div class="hyperdent-post-list">
@@ -1027,6 +1038,37 @@ body:has([data-simple-hotspot="nc-status"]:hover, [data-simple-hotspot="nc-statu
  });
 })();
 </script></section>
+
+<section id="sec-mai-code-view" class="content-section">
+<h2 data-i18n="nav-mai-code-view">📑 코드뷰 페이지</h2>
+<p class="subtitle" data-i18n="nav-mai-ctrl">컨트롤 프로그램 (UI 2.0)</p>
+<style>
+
+#sec-mai-code-view .mai-code-stage{position:relative;width:100%;isolation:isolate;}
+#sec-mai-code-view .mai-code-region{position:absolute;box-sizing:border-box;border:3px solid #ffcc00;border-radius:8px;background:transparent;cursor:pointer;animation:mai-code-pulse 2s infinite;z-index:2;padding:0;}
+@keyframes mai-code-pulse{0%{box-shadow:0 0 0 0 rgba(255,204,0,.7)}70%{box-shadow:0 0 0 15px rgba(255,204,0,0)}100%{box-shadow:0 0 0 0 rgba(255,204,0,0)}}
+#sec-mai-code-view .mai-code-stage.has-active .mai-code-region:not(.is-active){opacity:0;animation:none;}
+#sec-mai-code-view .mai-code-region.is-active{background:rgba(255,204,0,.1);}
+#sec-mai-code-view .mai-code-popup.mf-callout{position:absolute;display:block!important;transform:none;margin:0;z-index:5;width:max-content;min-width:0;max-width:none;box-sizing:border-box;padding:12px 16px;border:5px solid #ffcc00;border-radius:8px;background:rgba(20,15,35,.85);color:white;text-align:center;box-shadow:0 10px 28px rgba(0,0,0,.32);pointer-events:none;opacity:0;visibility:hidden;font-size:14px;line-height:1.6;}
+#sec-mai-code-view .mai-code-popup.is-open{opacity:1;visibility:visible;}
+#sec-mai-code-view .mai-code-popup .title{display:block;font-weight:700;font-size:1.1em;color:#ffcc00;white-space:pre;}
+#sec-mai-code-view .mai-code-popup .desc{display:block;white-space:pre;color:white;font-size:inherit;}
+#sec-mai-code-view .mai-code-popup::before{content:'';position:absolute;display:block;left:var(--tip-x);top:-19px;border-left:12px solid transparent;border-right:12px solid transparent;border-bottom:16px solid #ffcc00;transform:translateX(-50%);}
+#sec-mai-code-view .mai-code-popup.tip-down::before{top:auto;bottom:-19px;border-bottom:0;border-top:16px solid #ffcc00;}
+#sec-mai-code-view .mai-code-popup.tip-left::before{left:-19px;top:var(--tip-y);bottom:auto;transform:translateY(-50%);border:0;border-top:12px solid transparent;border-bottom:12px solid transparent;border-right:16px solid #ffcc00;}
+</style>
+<div class="content-card"><div class="mai-code-stage">
+<img src="assets/images/mai-code-view/codeview-2.0.webp" alt="M AI UI 2.0 Code View" width="1280" height="720" style="display:block;width:100%;height:auto;">
+<button type="button" class="mai-code-region" data-code-region="code" style="left:6.69%;top:10.1%;width:32.18%;height:50.27%" aria-labelledby="mai-code-code-title" aria-describedby="mai-code-code-desc" aria-expanded="false"></button>
+<div class="mf-callout mai-code-popup" role="tooltip"><span class="title" id="mai-code-code-title" data-i18n="mai-code-code-title">코드창</span><span class="desc" id="mai-code-code-desc" data-i18n="mai-code-code-desc">지금 가공 중인 NC파일의 코드(G-코드)를 보여줍니다.</span></div>
+<button type="button" class="mai-code-region" data-code-region="back" style="left:0%;top:19.1%;width:3.52%;height:12.19%" aria-labelledby="mai-code-back-title" aria-describedby="mai-code-back-desc" aria-expanded="false"></button>
+<div class="mf-callout mai-code-popup" role="tooltip"><span class="title" id="mai-code-back-title" data-i18n="mai-code-back-title">뒤로가기</span><span class="desc" id="mai-code-back-desc" data-i18n="mai-code-back-desc">메인페이지로 돌아갑니다.</span></div>
+<button type="button" class="mai-code-region" data-code-region="speed" style="left:43.83%;top:42.55%;width:10.45%;height:14.82%" aria-labelledby="mai-code-speed-title" aria-describedby="mai-code-speed-desc" aria-expanded="false"></button>
+<div class="mf-callout mai-code-popup" role="tooltip"><span class="title" id="mai-code-speed-title" data-i18n="mai-code-speed-title">가공 속도 줄이기/리셋</span><span class="desc" id="mai-code-speed-desc" data-i18n="mai-code-speed-desc">아래 화살표 버튼을 누르면 스핀들 이동속도가 10%씩 감소합니다.
+Reset 버튼을 누르면 원래 설정된 속도로 돌아갑니다.</span></div>
+</div><p class="mai-code-main-reference" style="margin:18px 0 0;line-height:1.7;font-weight:700;font-size:200%;"><span data-i18n="mai-code-reference-before">그 외 버튼들은 </span><a href="#sec-mai-main-page" data-i18n="mai-code-reference-link" style="color:#7c3aed;text-decoration:underline;">메인 페이지</a><span data-i18n="mai-code-reference-after">를 참고바랍니다.</span></p></div>
+<script src="src/scripts/mai-code-view.js"></script>
+</section>
 
 <section id="sec-mai-tool-list" class="content-section">
 <style>

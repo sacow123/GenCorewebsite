@@ -3855,6 +3855,8 @@ Object.assign(TRANSLATIONS.ko, {
   "rep-mai-parts-x-coupling": "X축 커플링 교체 방법 (Replace the X-axis coupling)",
   "rep-mai-parts-bellows": "자바라 교체 방법 (Replace Sliding Bellows)",
   "rep-mai-parts-sensor-category": "센서 관련 (Sensor Parts)",
+  "rep-mai-parts-machine-category": "기계 관련",
+  "rep-mai-parts-led-replacement": "LED 교체",
   "rep-mai-parts-tool-touch-sensor": "툴터치센서 교체 방법 (Replace Tool touch sensor)",
   "rep-mai-parts-no-results": "검색된 부품/교체 가이드가 없습니다. 다른 검색어를 입력해보세요."
 });
@@ -3874,6 +3876,8 @@ Object.assign(TRANSLATIONS.en, {
   "rep-mai-parts-x-coupling": "Replace the X-axis Coupling",
   "rep-mai-parts-bellows": "Replace Sliding Bellows",
   "rep-mai-parts-sensor-category": "Sensor Parts",
+  "rep-mai-parts-machine-category": "Machine",
+  "rep-mai-parts-led-replacement": "LED Replacement",
   "rep-mai-parts-tool-touch-sensor": "Replace Tool Touch Sensor",
   "rep-mai-parts-no-results": "No matching parts or replacement guides were found. Try another search term."
 });
@@ -3893,6 +3897,8 @@ Object.assign(TRANSLATIONS.ja, {
   "rep-mai-parts-x-coupling": "X軸カップリングの交換方法",
   "rep-mai-parts-bellows": "蛇腹の交換方法",
   "rep-mai-parts-sensor-category": "センサー関連（Sensor Parts）",
+  "rep-mai-parts-machine-category": "機械関連",
+  "rep-mai-parts-led-replacement": "LED交換",
   "rep-mai-parts-tool-touch-sensor": "工具タッチセンサーの交換方法",
   "rep-mai-parts-no-results": "該当する部品・交換ガイドが見つかりません。別の検索語を入力してください。"
 });
@@ -6821,3 +6827,35 @@ Object.assign(TRANSLATIONS.ko, {"premill-calibration-before":"Medentika/ Strauma
 Object.assign(TRANSLATIONS.en, {"premill-calibration-before":"To use Medentika or Straumann premill blanks, you must perform","premill-calibration-link":"S ME calibration","premill-calibration-after":"."});
 Object.assign(TRANSLATIONS.ja, {"premill-calibration-before":"Medentika／Straumannのプリミルブランクを使用するには、","premill-calibration-link":"S MEキャリブレーション","premill-calibration-after":"を実施してください。"});
 Object.assign(TRANSLATIONS.es, {"premill-calibration-before":"Para usar bloques premill de Medentika o Straumann, debe realizar la","premill-calibration-link":"calibración S ME","premill-calibration-after":"."});
+
+Object.assign(TRANSLATIONS.ko, {"hd-resources":"자료실","hd-stl-title":"STL 자료실","hd-stl-jig":"덴처 정렬 지그 - 모놀리식 덴처","hd-stl-ring":"링 D98.4 - 8mm 디스크","hd-stl-half-ring":"하프 링 D98.4 - 8mm 디스크","hd-stl-download":"STL 다운로드"});
+
+Object.assign(TRANSLATIONS.en, {"hd-resources":"Resources","hd-stl-title":"STL Resources","hd-stl-jig":"Denture Alignment Jig - Monolithic Denture","hd-stl-ring":"Ring D98.4 - 8mm Disc","hd-stl-half-ring":"Half Ring D98.4 - 8mm Disc","hd-stl-download":"Download STL"});
+
+Object.assign(TRANSLATIONS.ja, {"hd-resources":"資料室","hd-stl-title":"STL資料室","hd-stl-jig":"デンチャー位置合わせジグ - モノリシックデンチャー","hd-stl-ring":"リング D98.4 - 8mmディスク","hd-stl-half-ring":"ハーフリング D98.4 - 8mmディスク","hd-stl-download":"STLダウンロード"});
+
+Object.assign(TRANSLATIONS.es, {"hd-resources":"Recursos","hd-stl-title":"Recursos STL","hd-stl-jig":"Guía de alineación de dentadura - Dentadura monolítica","hd-stl-ring":"Anillo D98.4 - Disco de 8mm","hd-stl-half-ring":"Medio anillo D98.4 - Disco de 8mm","hd-stl-download":"Descargar STL"});
+
+Object.assign(TRANSLATIONS.ko, {"hd-stl-print-notice":"필요시 해당 STL을 3D 프린터로 출력하시기 바랍니다."});
+
+Object.assign(TRANSLATIONS.en, {"hd-stl-print-notice":"If needed, print the STL file using a 3D printer."});
+
+Object.assign(TRANSLATIONS.ja, {"hd-stl-print-notice":"必要に応じて、該当のSTLを3Dプリンターで出力してください。"});
+
+Object.assign(TRANSLATIONS.es, {"hd-stl-print-notice":"Si es necesario, imprima el archivo STL con una impresora 3D."});
+
+// M AI UI 2.0 Code View navigation.
+Object.assign(TRANSLATIONS.ko, {"nav-mai-code-view":"📑 코드뷰 페이지"});
+Object.assign(TRANSLATIONS.en, {"nav-mai-code-view":"📑 Code View Page"});
+Object.assign(TRANSLATIONS.ja, {"nav-mai-code-view":"📑 コードビューページ"});
+Object.assign(TRANSLATIONS.es, {"nav-mai-code-view":"📑 Página de vista de código"});
+
+Object.assign(TRANSLATIONS.ko, {"mai-code-code-title":"코드창","mai-code-code-desc":"지금 가공 중인 NC파일의 코드(G-코드)를 보여줍니다.","mai-code-back-title":"뒤로가기","mai-code-back-desc":"메인페이지로 돌아갑니다.","mai-code-speed-title":"가공 속도 줄이기/리셋","mai-code-speed-desc":"아래 화살표 버튼을 누르면 스핀들 이동속도가 10%씩 감소합니다.\nReset 버튼을 누르면 원래 설정된 속도로 돌아갑니다."});
+Object.assign(TRANSLATIONS.en, {"mai-code-code-title":"Code window","mai-code-code-desc":"Displays the code (G-code) of the NC file currently being machined.","mai-code-back-title":"Back","mai-code-back-desc":"Returns to the main page.","mai-code-speed-title":"Reduce machining speed / Reset","mai-code-speed-desc":"Press the down arrow button to reduce the spindle movement speed by 10%.\nPress Reset to return to the originally configured speed."});
+Object.assign(TRANSLATIONS.ja, {"mai-code-code-title":"コードウィンドウ","mai-code-code-desc":"現在加工中のNCファイルのコード（Gコード）を表示します。","mai-code-back-title":"戻る","mai-code-back-desc":"メインページに戻ります。","mai-code-speed-title":"加工速度を下げる／リセット","mai-code-speed-desc":"下矢印ボタンを押すと、スピンドルの移動速度が10%ずつ下がります。\nResetボタンを押すと、元の設定速度に戻ります。"});
+Object.assign(TRANSLATIONS.es, {"mai-code-code-title":"Ventana de código","mai-code-code-desc":"Muestra el código (código G) del archivo NC que se está mecanizando.","mai-code-back-title":"Volver","mai-code-back-desc":"Vuelve a la página principal.","mai-code-speed-title":"Reducir velocidad de mecanizado / Restablecer","mai-code-speed-desc":"Pulse la flecha hacia abajo para reducir la velocidad de movimiento del husillo un 10%.\nPulse Reset para volver a la velocidad configurada originalmente."});
+
+Object.assign(TRANSLATIONS.ko, {"mai-code-reference-before":"그 외 버튼들은 ","mai-code-reference-link":"메인 페이지","mai-code-reference-after":"를 참고바랍니다."});
+Object.assign(TRANSLATIONS.en, {"mai-code-reference-before":"For the other buttons, please refer to the ","mai-code-reference-link":"main page","mai-code-reference-after":"."});
+Object.assign(TRANSLATIONS.ja, {"mai-code-reference-before":"その他のボタンについては、","mai-code-reference-link":"メインページ","mai-code-reference-after":"をご参照ください。"});
+Object.assign(TRANSLATIONS.es, {"mai-code-reference-before":"Para los demás botones, consulte la ","mai-code-reference-link":"página principal","mai-code-reference-after":"."});

@@ -1506,3 +1506,13 @@ html:is([lang="en"],[lang="ja"],[lang="es"]) #sec-mai-settings .mai-wet-to-dry-g
 #nav-mai-cal-premill-v1-parent > .sub-menu > #menu-sec-mai-cal-premill-s-me { padding-left:90px; }
 #sec-mai-cal-premill-s-me,#sec-mai-cal-premill-s-me *{font-weight:700}
 body:has(#sec-mai-cal-premill-s-me.active) #article-image-zoom{box-sizing:border-box}
+
+/* Scoped hyperDENT STL downloads. */
+#sec-hyperdent-stl .hd-stl-list { display:grid; gap:16px; }
+#sec-hyperdent-stl .hd-stl-card { display:flex; align-items:center; justify-content:space-between; gap:20px; margin:0; }
+#sec-hyperdent-stl .hd-stl-card h3 { margin:0 0 8px; }
+#sec-hyperdent-stl .hd-stl-card .subtitle { margin:0; }
+#sec-hyperdent-stl .hd-stl-download { display:inline-block; flex-shrink:0; padding:12px 20px; border-radius:8px; background:#7c3aed; color:#fff; font-weight:600; text-decoration:none; }
+#sec-hyperdent-stl .hd-stl-download:hover { background:#6d28d9; }
+#sec-hyperdent-stl .hd-stl-download:focus-visible { outline:3px solid #a78bfa; outline-offset:3px; }
+@media(max-width:600px) { #sec-hyperdent-stl .hd-stl-card { align-items:stretch; flex-direction:column; } #sec-hyperdent-stl .hd-stl-download { text-align:center; } }

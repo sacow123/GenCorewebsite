@@ -47,4 +47,9 @@
     hyperdentSubmenu.append(entry);
     document.getElementById(`menu-sec-mf-hd-${manual}`)?.remove();
   });
+  const resources = document.createElement('div');
+  resources.className = 'nav-parent';
+  resources.id = 'nav-hyperdent-resources';
+  resources.innerHTML = `<div class="nav-item"><span data-i18n="hd-resources">자료실</span><span class="nav-arrow"></span></div><div class="sub-menu"><div class="nav-item" data-section="sec-hyperdent-stl" id="menu-sec-hyperdent-stl"><span>🧩 STL</span></div></div>`;
+  hyperdentSubmenu.append(resources);
 }());
