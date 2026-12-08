@@ -40,34 +40,7 @@ const attempts = new Map();
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_ATTEMPTS = 5;
 
-const contentTypes = {
-  ".html": "text/html; charset=utf-8",
-  ".css": "text/css; charset=utf-8",
-  ".js": "application/javascript; charset=utf-8",
-  ".json": "application/json; charset=utf-8",
-  ".png": "image/png",
-  ".jpg": "image/jpeg",
-  ".jpeg": "image/jpeg",
-  ".webp": "image/webp",
-  ".mp4": "video/mp4",
-  ".mov": "video/quicktime",
-  ".gif": "image/gif",
-  ".svg": "image/svg+xml",
-  ".ico": "image/x-icon",
-  ".woff": "font/woff",
-  ".woff2": "font/woff2"
-};
-
-function resolveFilePath(urlPath) {
-  let pathname = decodeURIComponent(urlPath);
-  if (pathname === "/") pathname = "/index.html";
-  if (pathname === "/dealer-access") pathname = "/dealer-access.html";
-
-  const filePath = path.resolve(root, `.${pathname}`);
-  if (!filePath.startsWith(root + path.sep) && filePath !== root) return null;
-  if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) return path.join(filePath, "index.html");
-  return filePath;
-}
+const { serveStatic } = require('./static-files.cjs');
 
 function redirect(response, location, cookies) {
   response.writeHead(303, {
@@ -122,34 +95,12 @@ function handleLogin(request, response) {
   });
 }
 
-function serveFile(response, pathname) {
-  const filePath = resolveFilePath(pathname);
-  if (!filePath) {
-    response.writeHead(403, { "Content-Type": "text/plain; charset=utf-8" });
-    response.end("Forbidden");
-    return;
-  }
-
-  fs.readFile(filePath, (error, body) => {
-    if (error) {
-      response.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
-      response.end(`404 Not Found: ${pathname}`);
-      return;
-    }
-    const ext = path.extname(filePath).toLowerCase();
-    response.writeHead(200, {
-      "Content-Type": contentTypes[ext] || "application/octet-stream",
-      "Cache-Control": "no-store",
-      "X-Content-Type-Options": "nosniff",
-      "X-Frame-Options": "SAMEORIGIN"
-    });
-    response.end(body);
-  });
-}
-
 function createServer() {
   return http.createServer((request, response) => {
-    const url = new URL(request.url || "/", `http://${host}`);
+    let url;
+    try { url = new URL(request.url || "/", "http://localhost"); } catch {
+      response.writeHead(400); response.end("Bad request"); return;
+    }
 
     if (request.method === "POST" && url.pathname === "/api/auth/login") {
       handleLogin(request, response);
@@ -160,7 +111,7 @@ function createServer() {
       return;
     }
     if (url.pathname === "/dealer-access" || url.pathname === "/dealer-access.html") {
-      serveFile(response, "/dealer-access.html");
+      serveStatic(request, response, root, "/dealer-access.html");
       return;
     }
 
@@ -172,16 +123,15 @@ function createServer() {
       return;
     }
 
-    serveFile(response, url.pathname);
+    serveStatic(request, response, root, url.pathname);
   });
 }
 
 function listen(port) {
   const server = createServer();
   server.on("error", error => {
-    if (error.code === "EADDRINUSE" && port !== 8085) {
-      listen(8085);
-      return;
+    if (error.code === "EADDRINUSE") {
+      console.error(`Port ${port} is already in use. Keep the existing GenCore server or free this port; the configured entry URL is unchanged.`);
     }
     console.error(`Failed to start local server: ${error.message}`);
     process.exit(1);

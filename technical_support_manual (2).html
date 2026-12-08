@@ -4427,7 +4427,7 @@
 
       // Update sidebar highlight
       document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-      const navTarget = document.querySelector(.nav-item[data-section='\']);
+      const navTarget = document.querySelector(`.nav-item[data-section="${secId}"]`);
       if (navTarget) {
         navTarget.classList.add('active');
         let parent = navTarget.closest('.nav-parent');

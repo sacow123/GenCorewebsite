@@ -1,0 +1,5 @@
+const sharp=require('sharp'),fs=require('fs'),path=require('path');
+(async()=>{const dir=process.argv[2];const src='C:/Users/USER/AppData/Local/Temp/codex-clipboard-885f21c9-0b5c-45b5-ba0a-b70daf75599b.png';const base='C:/Users/USER/.codex/generated_images/01a25361-f8e3-7272-a050-9de35ed0db4e/exec-8caf4e6b-fe68-45eb-8ec7-e321bf782a7b.png';const a=await sharp(src).ensureAlpha().raw().toBuffer({resolveWithObject:true}),b=await sharp(base).ensureAlpha().raw().toBuffer({resolveWithObject:true});let changed=0;for(let y=200;y<535;y++)for(let x=380;x<1370;x++){const i=(y*a.info.width+x)*4;const r=b.data[i],g=b.data[i+1],bl=b.data[i+2];const metal=b.data[i+3]>240 && Math.max(r,g,bl)-Math.min(r,g,bl)<48 && Math.min(r,g,bl)>65;
+if(!metal)continue;
+if(a.data[i]!==r||a.data[i+1]!==g||a.data[i+2]!==bl||a.data[i+3]!==b.data[i+3]) { for(let c=0;c<4;c++)a.data[i+c]=b.data[i+c];changed++;}}
+let name='육각디스크-C클램프-흰색제거';if(fs.existsSync(path.join(dir,name+'.png')))name+='-'+Date.now();await sharp(a.data,{raw:a.info}).png().toFile(path.join(dir,name+'.png'));console.log({file:path.join(dir,name+'.png'),changedPixels:changed});})();

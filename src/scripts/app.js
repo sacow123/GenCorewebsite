@@ -89,7 +89,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // --- Section Switching ---
-  const sections = document.querySelectorAll(".content-section");
   const mainContent = document.querySelector(".main-content");
 
   function resetMainScroll() {
@@ -101,9 +100,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function showSection(id, pushHistory = true, activeNavItem = null) {
-    sections.forEach(s => s.classList.remove("active"));
-    // Remove active from all leaf nav-items
-    document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
     
     // M AI calibration sub-items are grouped in one calibration page.  Keep their
     // dedicated menu links functional while that shared page is used.
@@ -120,6 +116,11 @@ document.addEventListener("DOMContentLoaded", () => {
       target = document.getElementById('sec-mai-calibration');
     }
     if (!target && openSectionPage(id)) return;
+    // Keep the outgoing document visible for browser back/forward restoration.
+    document.querySelectorAll(".content-section.active").forEach(s => s.classList.remove("active"));
+    // Remove active from all leaf nav-items
+    document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+
     if (target) {
       target.classList.add("active");
       renderSection(id);
@@ -644,7 +645,8 @@ document.addEventListener("DOMContentLoaded", () => {
   var searchRequestId = 0;
   function runSearch(query) {
     var requestId = ++searchRequestId;
-    buildSiteSearchIndex().then(function(siteSearchEntries) {
+    var databasesReady = window.GenCoreDatabaseLoader ? window.GenCoreDatabaseLoader.ensureAll() : Promise.resolve();
+    databasesReady.then(buildSiteSearchIndex).then(function(siteSearchEntries) {
       if (requestId === searchRequestId) renderSearch(query, siteSearchEntries);
     });
   }
