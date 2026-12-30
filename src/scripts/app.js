@@ -1,4 +1,13 @@
 /* ===== Navigation & UI Logic ===== */
+// Template details live in the user manual, which is split from the home page.
+// Preserve the complete encoded template title and query when crossing documents.
+function routeMaiTemplateDocument() {
+  if (!window.location.hash.startsWith('#mai-template-') || document.getElementById('sec-mai-hd-settings-db')) return;
+  window.location.replace(encodeURI('사용자 매뉴얼.html') + window.location.search + window.location.hash);
+}
+routeMaiTemplateDocument();
+window.addEventListener('hashchange', routeMaiTemplateDocument);
+
 function getSectionPage(sectionId) {
   if (sectionId === 'section-home' || sectionId === 'section-search') return 'index.html';
   if (sectionId === 'section-safety') return '취급시 주의사항.html';

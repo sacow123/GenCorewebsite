@@ -76,3 +76,16 @@
 
 /* Keep long prosthesis names inside their own card at every picker width. */
 #sec-mai-hd-settings-db .dbconfig-prosthesis-type > span:last-child { display:block; width:100%; max-width:100%; min-width:0; white-space:normal; overflow-wrap:normal; word-break:normal; hyphens:none; font-size:clamp(6px, calc(100cqw / var(--prosthesis-count, 8) / 8), 12px); line-height:1.35; }
+
+/* Scoped to the M AI abutment outside error guide. */
+.mai-outside-guide [data-mai-abutment-outside-notice]{color:#dc2626}
+.mai-outside-guide [data-mai-outside-toggle]{display:inline;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.mai-outside-guide [data-mai-outside-toggle]:focus-visible{outline:2px solid #7939df;outline-offset:3px}
+.mai-outside-guide-panel{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .4s ease,visibility .4s}
+.mai-outside-guide-panel.is-open{grid-template-rows:1fr;visibility:visible}
+.mai-outside-guide-panel>div{min-height:0;overflow:hidden}
+.mai-outside-step{margin:14px 0 0;padding:14px;border:1px solid #ded3ef;border-radius:12px;background:#fff;min-width:0}
+.mai-outside-step figcaption{margin:0 0 12px;font-weight:700;line-height:1.6;overflow-wrap:anywhere}
+.mai-outside-step>button{display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in}
+.mai-outside-step img{display:block;width:100%;height:auto;border-radius:6px}
+@media(prefers-reduced-motion:reduce){.mai-outside-guide-panel{transition:none}}

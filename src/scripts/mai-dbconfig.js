@@ -101,6 +101,15 @@
   });
   imageViewer.addEventListener('close', () => { enlargedImage.removeAttribute('src'); enlargedImage.alt = ''; viewingSource = ''; });
   body.addEventListener('click', event => {
+    const guideToggle = event.target.closest('[data-mai-outside-toggle]');
+    if (guideToggle) {
+      const panel = guideToggle.closest('.mai-outside-guide').querySelector('.mai-outside-guide-panel');
+      const expanded = guideToggle.getAttribute('aria-expanded') !== 'true';
+      guideToggle.setAttribute('aria-expanded', String(expanded));
+      panel.classList.toggle('is-open', expanded);
+      panel.inert = !expanded;
+      return;
+    }
     const trigger = event.target.closest('[data-mai-image]');
     if (!trigger) return;
     const photo = trigger.querySelector('img');
@@ -252,6 +261,22 @@
       return photos;
     };
     const processDescriptions = process => {
+      if (process.title === 'Finishing abutment outside_[M1.5Bx10]') {
+        const notice = {
+          ko: '※주의: 해당 에러 발생시 아래(클릭)와 같이 진행해주세요.',
+          en: '※Caution: If this error occurs, please follow the instructions below (click).',
+          ja: '※注意：該当するエラーが発生した場合は、下記（クリック）の手順に従ってください。'
+        };
+        const steps = {
+          ko: ['해당 공정에서 에러가 생기면', '사진과 같이 그 공정을 클릭 후 선택 해제 하세요', '해제 후 사진과 같이 인터페이스를 두르는 이머전시 라인을 설정하세요.'],
+          en: ['If an error occurs in this process', 'Click the process and uncheck it as shown in the image', 'After unchecking it, set an emergence line around the interface as shown in the image.'],
+          ja: ['該当する工程でエラーが発生した場合', '画像のように該当する工程をクリックし、チェックを外してください', 'チェックを外した後、画像のようにインターフェースを囲むエマージェンスラインを設定してください。']
+        };
+        const triggerText = {ko:'아래(클릭)',en:'below (click)',ja:'下記（クリック）'}[lang];
+        const parts = notice[lang].split(triggerText);
+        const cards = steps[lang].map((caption, index) => '<figure class="mai-outside-step"><figcaption>' + (index + 1) + '. ' + escape(caption) + '</figcaption><button type="button" data-mai-image aria-label="' + escape(imageCopy[lang].open + ': ' + caption) + '"><img loading="lazy" src="assets/images/sec-mai-dbconfig/abutment-outside-guide/step-' + (index + 1) + '.webp" alt="' + escape(caption) + '"></button></figure>').join('');
+        return listMarkup(process.descriptions) + '<div class="mai-outside-guide"><p class="hybrid-adjustment-note" data-mai-abutment-outside-notice>' + escape(parts[0]) + '<button type="button" data-mai-outside-toggle aria-expanded="false" aria-controls="mai-outside-guide-panel">' + escape(triggerText) + '</button>' + escape(parts[1]) + '</p><div id="mai-outside-guide-panel" class="mai-outside-guide-panel" inert><div>' + cards + '</div></div></div>';
+      }
       if (isThreadProcess(process) && !isThreadPreparation(process)) {
         const category = process.title.match(/\bcat\s*(\d+)\b/i)?.[1];
         if (category) {
