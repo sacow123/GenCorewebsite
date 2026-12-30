@@ -21,6 +21,7 @@
     .submit:hover { background: #5736c7; }
     .error { display: none; margin: 0 0 18px; padding: 11px 13px; border-radius: 9px; background: #fff0f0; color: #a32929; line-height: 1.5; }
     .notice { margin: 22px 0 0; font-size: 13px; }
+    .home { display: inline-block; margin-top: 20px; color: #6947d9; }
     .languages { display: flex; gap: 6px; margin-top: 24px; }
     .languages button { border: 1px solid #d8dae5; border-radius: 8px; padding: 7px 9px; background: #fff; color: #545767; cursor: pointer; }
     .languages button[aria-pressed="true"] { border-color: #6947d9; color: #6947d9; font-weight: 700; }
@@ -29,7 +30,7 @@
 <body>
   <main class="panel">
     <p class="brand">GenCore Technical Support Center</p>
-    <h1 data-text="title" data-i18n="auth-access-title">딜러 전용 사이트</h1>
+    <h1 data-text="title" data-i18n="auth-access-title">기술 지원 매뉴얼</h1>
     <p class="subtitle" data-text="subtitle" data-i18n="auth-access-subtitle">공식 딜러에게 제공된 공통 비밀번호를 입력해 주세요.</p>
     <p id="errorMessage" class="error" role="alert"></p>
     <form method="post" action="/api/auth/login" autocomplete="on">
@@ -45,24 +46,26 @@
       <button type="button" data-lang="ja">日本語</button>
       <button type="button" data-lang="es">Español</button>
     </div>
+    <a class="home" href="/" data-text="home">홈으로 돌아가기</a>
   </main>
   <script>
     const copy = {
-      ko: { title: "딜러 전용 사이트", subtitle: "공식 딜러에게 제공된 공통 비밀번호를 입력해 주세요.", label: "공통 비밀번호", placeholder: "비밀번호 입력", submit: "접속하기", notice: "접근 비밀번호를 제3자에게 전달하거나 공개된 장소에 게시하지 마십시오.", invalid: "비밀번호가 올바르지 않습니다.", rate: "로그인 시도가 너무 많습니다. 10분 후 다시 시도해 주세요." },
-      en: { title: "Dealer-only site", subtitle: "Enter the shared password provided to authorized dealers.", label: "Shared password", placeholder: "Enter password", submit: "Continue", notice: "Do not share this password with third parties or post it publicly.", invalid: "The password is incorrect.", rate: "Too many attempts. Please try again in 10 minutes." },
-      ja: { title: "販売店専用サイト", subtitle: "正規販売店に提供された共通パスワードを入力してください。", label: "共通パスワード", placeholder: "パスワードを入力", submit: "アクセス", notice: "アクセス用パスワードを第三者に渡したり、公開の場所に掲載したりしないでください。", invalid: "パスワードが正しくありません。", rate: "ログイン試行回数が多すぎます。10分後にもう一度お試しください。" },
-      es: { title: "Sitio exclusivo para distribuidores", subtitle: "Introduce la contraseña compartida proporcionada a los distribuidores autorizados.", label: "Contraseña compartida", placeholder: "Introduce la contraseña", submit: "Acceder", notice: "No compartas esta contraseña con terceros ni la publiques.", invalid: "La contraseña es incorrecta.", rate: "Demasiados intentos. Vuelve a intentarlo en 10 minutos." }
+      ko: { home: "홈으로 돌아가기", title: "기술 지원 매뉴얼", subtitle: "공식 딜러에게 제공된 공통 비밀번호를 입력해 주세요.", label: "공통 비밀번호", placeholder: "비밀번호 입력", submit: "접속하기", notice: "접근 비밀번호를 제3자에게 전달하거나 공개된 장소에 게시하지 마십시오.", invalid: "비밀번호가 올바르지 않습니다.", rate: "로그인 시도가 너무 많습니다. 10분 후 다시 시도해 주세요." },
+      en: { home: "Back to home", title: "Technical Support Manual", subtitle: "Enter the shared password provided to authorized dealers.", label: "Shared password", placeholder: "Enter password", submit: "Continue", notice: "Do not share this password with third parties or post it publicly.", invalid: "The password is incorrect.", rate: "Too many attempts. Please try again in 10 minutes." },
+      ja: { home: "ホームに戻る", title: "技術サポートマニュアル", subtitle: "正規販売店に提供された共通パスワードを入力してください。", label: "共通パスワード", placeholder: "パスワードを入力", submit: "アクセス", notice: "アクセス用パスワードを第三者に渡したり、公開の場所に掲載したりしないでください。", invalid: "パスワードが正しくありません。", rate: "ログイン試行回数が多すぎます。10分後にもう一度お試しください。" },
+      es: { home: "Volver al inicio", title: "Manual de Soporte Técnico", subtitle: "Introduce la contraseña compartida proporcionada a los distribuidores autorizados.", label: "Contraseña compartida", placeholder: "Introduce la contraseña", submit: "Acceder", notice: "No compartas esta contraseña con terceros ni la publiques.", invalid: "La contraseña es incorrecta.", rate: "Demasiados intentos. Vuelve a intentarlo en 10 minutos." }
     };
 
     const params = new URLSearchParams(location.search);
     const nextInput = document.getElementById("next");
     const candidate = params.get("next") || "/";
     nextInput.value = candidate.startsWith("/") && !candidate.startsWith("//") ? candidate : "/";
-    if (location.hash) nextInput.value += location.hash;
+    if (location.hash && !nextInput.value.includes("#")) nextInput.value += location.hash;
 
     function applyLanguage(language) {
       const lang = copy[language] ? language : "ko";
       document.documentElement.lang = lang;
+      document.title = copy[lang].title + " | GenCore";
       document.querySelectorAll("[data-text]").forEach(element => {
         element.textContent = copy[lang][element.dataset.text];
       });

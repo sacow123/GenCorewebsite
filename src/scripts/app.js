@@ -193,9 +193,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     toggle.addEventListener("click", (e) => {
       e.stopPropagation();
-      // The technical-support parent is an expandable menu. Keep its first
-      // click local so the M AI° and MillFix options open without a page load.
-      if (toggle.dataset.section && parent.id !== 'nav-repair-manual') {
+      // Enter the protected document before expanding its menu.
+      if (parent.id === 'nav-repair-manual') {
+        if (!document.getElementById('sec-rep-overview')) {
+          openSectionPage('sec-rep-overview');
+          return;
+        }
+      } else if (toggle.dataset.section) {
         showSection(toggle.dataset.section);
       }
       parent.classList.toggle("open");
@@ -242,7 +246,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (window.location.hash) {
     // Open the top-level repair menu before the deferred hash handling below.
     // This prevents a visible closed-menu flash after navigating to its overview.
-    if (window.location.hash.substring(1).split('?')[0].split('/')[0] === 'sec-rep-overview') {
+    if (document.getElementById('sec-rep-overview') && window.location.hash.substring(1).split('?')[0].split('/')[0] === 'sec-rep-overview') {
       const repairMenu = document.getElementById('nav-repair-manual');
       repairMenu?.classList.add('open');
       repairMenu?.querySelector(':scope > .sub-menu')?.classList.add('open');
@@ -473,6 +477,45 @@ document.addEventListener("DOMContentLoaded", () => {
   // page load heavier.
   var siteSearchIndexPromise = null;
   var siteSearchIndexLanguage = null;
+  let repairSearchTranslations;
+
+  function canReadRepairManual() {
+    if (location.protocol === 'file:') return Promise.resolve(true);
+    return fetch('src/repair/i18n.js', { method: 'HEAD', cache: 'no-store', redirect: 'manual' })
+      .then(response => response.ok).catch(() => false);
+  }
+
+  // Recheck pages restored from history and tabs left open during logout.
+  async function recheckRepairAccess() {
+    if (!document.querySelector('#sec-rep-overview, .search-card[data-target^="sec-rep-"]')) return;
+    if (!await canReadRepairManual()) location.reload();
+  }
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) recheckRepairAccess();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) recheckRepairAccess();
+  });
+
+  function loadRepairSearchTranslations() {
+    if (typeof window.REPAIR_I18N_AUTO !== 'undefined' && typeof TRANSLATIONS !== 'undefined' && TRANSLATIONS.ko['rep-overview-title']) return Promise.resolve();
+    if (!repairSearchTranslations) {
+      const load = src => new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = src;
+        script.onload = resolve;
+        script.onerror = reject;
+        document.head.appendChild(script);
+      });
+      repairSearchTranslations = load('src/repair/visible-i18n-auto.js')
+        .then(() => load('src/repair/i18n.js'))
+        .catch(error => {
+          repairSearchTranslations = null;
+          throw error;
+        });
+    }
+    return repairSearchTranslations;
+  }
 
   function buildSiteSearchIndex() {
     var language = typeof currentLang === 'string' ? currentLang : 'ko';
@@ -590,14 +633,18 @@ document.addEventListener("DOMContentLoaded", () => {
       // All pages and feature cards must be indexed before results are rendered.
       if (window.location.protocol !== 'file:') {
         Promise.all(pageFiles.map(function(page) {
-          if (page === currentPage) {
+          const isRepair = page === getSectionPage('sec-rep-overview');
+          if (page === currentPage && !isRepair) {
             collectDocument(document.cloneNode(true));
             return Promise.resolve();
           }
-          return fetch(encodeURI(page)).then(function(response) {
+          return fetch(encodeURI(page), isRepair ? { cache: 'no-store' } : {}).then(function(response) {
+            if (isRepair && new URL(response.url).pathname.startsWith('/dealer-access')) return null;
             if (!response.ok) throw new Error('Search page: ' + response.status);
             return response.text();
-          }).then(function(html) {
+          }).then(async function(html) {
+            if (!html) return;
+            if (isRepair && language !== 'ko') await loadRepairSearchTranslations();
             collectDocument(new DOMParser().parseFromString(html, 'text/html'));
           });
         })).then(collectFeatureBodies).then(finish).catch(function(error) {
@@ -655,7 +702,12 @@ document.addEventListener("DOMContentLoaded", () => {
   function runSearch(query) {
     var requestId = ++searchRequestId;
     var databasesReady = window.GenCoreDatabaseLoader ? window.GenCoreDatabaseLoader.ensureAll() : Promise.resolve();
-    databasesReady.then(buildSiteSearchIndex).then(function(siteSearchEntries) {
+    databasesReady.then(buildSiteSearchIndex).then(async function(siteSearchEntries) {
+      // A cached search can outlive the session in another tab.
+      if (siteSearchEntries.some(entry => entry.sectionId?.startsWith('sec-rep-')) && !await canReadRepairManual()) {
+        siteSearchIndexPromise = null;
+        siteSearchEntries = siteSearchEntries.filter(entry => !entry.sectionId?.startsWith('sec-rep-'));
+      }
       if (requestId === searchRequestId) renderSearch(query, siteSearchEntries);
     });
   }

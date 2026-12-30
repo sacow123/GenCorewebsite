@@ -10,6 +10,6 @@ module.exports = function logout(request, response) {
   response.setHeader("Set-Cookie", getExpiredSessionCookies(true));
   response.setHeader("Cache-Control", "no-store");
   response.statusCode = 303;
-  response.setHeader("Location", "/dealer-access");
+  response.setHeader("Location", "/");
   response.end();
 };

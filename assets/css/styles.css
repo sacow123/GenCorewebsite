@@ -474,6 +474,7 @@ body.hyperdent-image-lightbox-open { overflow: hidden; }
     transition: left 0.3s ease;
   }
   .sidebar.open { left: 0; }
+  body:has(#sidebar.open) #gencore-image-measure-tool { visibility: hidden; }
   .main-content { padding: 20px 16px; }
   .content-section h2 { font-size: 22px; }
   .home-support-inquiry {

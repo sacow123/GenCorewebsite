@@ -41,6 +41,7 @@ const WINDOW_MS = 10 * 60 * 1000;
 const MAX_ATTEMPTS = 5;
 
 const { serveStatic } = require('./static-files.cjs');
+const { isPublicPath } = require('../lib/access-policy.js');
 
 function redirect(response, location, cookies) {
   response.writeHead(303, {
@@ -107,7 +108,7 @@ function createServer() {
       return;
     }
     if (request.method === "POST" && url.pathname === "/api/auth/logout") {
-      redirect(response, "/dealer-access", getExpiredSessionCookies(false));
+      redirect(response, "/", getExpiredSessionCookies(false));
       return;
     }
     if (url.pathname === "/dealer-access" || url.pathname === "/dealer-access.html") {
@@ -116,7 +117,7 @@ function createServer() {
     }
 
     const cookies = parseCookies(request.headers.cookie || "");
-    if (!isLocalDevelopment && !verifySessionToken(cookies[LOCAL_COOKIE_NAME])) {
+    if (!isLocalDevelopment && !isPublicPath(url.pathname) && !verifySessionToken(cookies[LOCAL_COOKIE_NAME])) {
       const loginUrl = `/dealer-access?next=${encodeURIComponent(`${url.pathname}${url.search}`)}`;
       response.writeHead(307, { "Location": loginUrl, "Cache-Control": "no-store" });
       response.end();

@@ -60,7 +60,10 @@ function loadI18n() {
   const autoVisibleCode = fs.existsSync(autoVisibleI18nPath)
     ? fs.readFileSync(autoVisibleI18nPath, "utf8")
     : "";
-  const code = autoVisibleCode + "\n" + fs.readFileSync(i18nPath, "utf8") + `
+  const code = [autoVisibleCode, fs.readFileSync(i18nPath, "utf8"),
+    fs.readFileSync(path.join(rootDir, "src/repair/visible-i18n-auto.js"), "utf8"),
+    fs.readFileSync(path.join(rootDir, "src/repair/i18n.js"), "utf8")
+  ].join("\n") + `
 this.TRANSLATIONS = TRANSLATIONS;
 this.getI18nText = getI18nText;
 this.hasHangulText = hasHangulText;

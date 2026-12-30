@@ -1777,6 +1777,8 @@
   <script src="src/scripts/layout-footer.js"></script>
   <script src="src/data/visible-i18n-auto.js"></script>
   <script src="src/scripts/i18n.js"></script>
+  <script src="src/repair/visible-i18n-auto.js"></script>
+  <script src="src/repair/i18n.js"></script>
   <script src="src/data/images.js"></script>
   <script src="src/scripts/app.js"></script>
   <!-- Template Modal -->
@@ -4317,8 +4319,9 @@
   function openCtrlProgUpdateModal() { const modal = document.getElementById('ctrl-prog-update-modal'); applyModalTranslations(modal); modal.style.display = 'flex'; }
   function closeCtrlProgUpdateModal() { document.getElementById('ctrl-prog-update-modal').style.display = 'none'; }
   document.getElementById('ctrl-prog-update-modal')?.addEventListener('click', function (event) { if (event.target === this) closeCtrlProgUpdateModal(); });
-  document.querySelectorAll('#sec-rep-overview [data-section]').forEach(function (card) {
-    card.addEventListener('click', function () { document.getElementById('menu-' + this.dataset.section)?.click(); });
+  document.getElementById('sec-rep-overview').addEventListener('click', function (event) {
+    const card = event.target.closest('button[data-section]');
+    if (card) document.getElementById('menu-' + card.dataset.section)?.click();
   });
 </script>
 

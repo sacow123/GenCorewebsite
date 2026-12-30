@@ -1,12 +1,7 @@
+import { isPublicPath } from "./lib/access-policy.js";
+
 const COOKIE_NAME = "__Host-dealer_session";
 const SESSION_MAX_AGE_SECONDS = 7 * 24 * 60 * 60;
-const PUBLIC_PATHS = new Set([
-  "/dealer-access",
-  "/dealer-access.html",
-  "/api/auth/login",
-  "/api/auth/logout",
-  "/assets/images/gencore-logo.webp"
-]);
 
 function parseCookie(header: string | null, name: string) {
   const prefix = `${name}=`;
@@ -76,7 +71,7 @@ export const config = {
 
 export default async function middleware(request: Request) {
   const url = new URL(request.url);
-  if (PUBLIC_PATHS.has(url.pathname)) return;
+  if (isPublicPath(url.pathname)) return;
 
   if (!process.env.DEALER_PASSWORD_HASH || !process.env.SESSION_SECRET) {
     if (!url.pathname.startsWith("/api/")) {

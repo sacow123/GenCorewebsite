@@ -11,6 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   }
 
+  if (!document.getElementById("sec-rep-overview")) return;
   const headerActions = document.querySelector(".header-right");
   if (!headerActions || headerActions.querySelector(".auth-logout-form")) return;
 
